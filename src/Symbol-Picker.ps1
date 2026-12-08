@@ -46,7 +46,7 @@ $script:AppId       = 'jason4bury.Symbol-Picker'   # taskbar ID; the shortcut ma
 
 # The app's one colour, fixed at build time (no colour setting in the app). Change it here only;
 # the light and dark shades are worked out from it. tools\Make-Icon.ps1 -Colour draws the icon to match.
-$script:AccentColour = '#8E4585'   # Plum (placeholder until the colour is picked)
+$script:AccentColour = '#2E6B3F'   # Forest (chosen at build time; no colour setting in the app)
 if ($env:SP_PREVIEW_ACCENT -match '^#[0-9A-Fa-f]{6}$') { $script:AccentColour = $env:SP_PREVIEW_ACCENT }   # only for making colour previews
 
 # ---------------------------------------------------------------------------

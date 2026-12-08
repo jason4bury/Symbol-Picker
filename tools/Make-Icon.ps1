@@ -9,7 +9,7 @@
     -Colour when the app's colour changes ($script:AccentColour in src\Symbol-Picker.ps1).
 
 .EXAMPLE
-    .\tools\Make-Icon.ps1 -Colour '#8E4585'
+    .\tools\Make-Icon.ps1 -Colour '#2E6B3F'
 
 .NOTES
     Copyright (c) 2026 Jason Rhodes - MIT licence (see LICENSE)
@@ -18,7 +18,7 @@
 #Requires -Version 5.1
 [CmdletBinding()]
 param(
-    [ValidatePattern('^#[0-9A-Fa-f]{6}$')][string]$Colour = '#8E4585',
+    [ValidatePattern('^#[0-9A-Fa-f]{6}$')][string]$Colour = '#2E6B3F',
     [string]$OutDir = (Join-Path (Split-Path -Parent $PSScriptRoot) 'assets')
 )
 
