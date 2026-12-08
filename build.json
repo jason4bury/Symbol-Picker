@@ -1,0 +1,24 @@
+{
+  "AppName": "Symbol Picker",
+  "EntryScript": "src\\Symbol-Picker.ps1",
+  "Icon": "assets\\Symbol-Picker.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for finding and copying symbols and special characters",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Symbol-Picker.ps1": "src\\Symbol-Picker.ps1",
+      "New-SymbolPickerShortcut.ps1": "src\\New-SymbolPickerShortcut.ps1",
+      "Symbol Picker.cmd": "release\\Symbol Picker.cmd",
+      "assets\\Symbol-Picker.ico": "assets\\Symbol-Picker.ico",
+      "assets\\Symbol-Picker.png": "assets\\Symbol-Picker.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE",
+      "data\\unicode-names.txt": "data\\unicode-names.txt",
+      "data\\unicode-blocks.txt": "data\\unicode-blocks.txt",
+      "data\\UNICODE-LICENSE.txt": "data\\UNICODE-LICENSE.txt"
+    },
+    "Shortcut": "New-SymbolPickerShortcut.ps1"
+  }
+}
