@@ -37,7 +37,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Symbol Picker v<version>".
 $script:AppName     = 'Symbol Picker'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for finding and copying symbols and special characters'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Symbol-Picker'
@@ -517,6 +517,7 @@ PICKING A CHARACTER
 Pick a set on the left: Popular, Favourites, Recent, then Currency, Maths, Arrows, Punctuation (dashes, quotes, bullets and marks), Legal and marks, Accented letters, Greek, Music, Shapes and ticks, Numbers (circled and Roman), Weather and more, Box drawing, Super and subscript, Emoji, and All characters.
 Click a character to copy it. The line at the bottom says what was copied, for example Copied £. Then paste it where you want it with Ctrl+V.
 Point at a character to see it large on the right, with its name, its Unicode code (such as U+00A3), its HTML entity (such as &pound; and &#163;) and its Alt code if it has one. Click a character to keep it there.
+The buttons under the big character work on that character: Copy copies it, Add to string adds it to the Build a string box, Copy code copies its Unicode code (U+00A3) and Copy HTML copies its HTML entity (&pound;).
 You can also use the keyboard: Tab to the grid, then the arrow keys move between characters and Enter copies the one you're on.
 
 BUILD A STRING
@@ -529,7 +530,7 @@ FIND
 Type in Find (Ctrl+F) to look through every character: by name (pound, arrow, smiling face, e acute; everyday words such as tick, cross and umlaut work too), by code (00A3 or U+2192), by HTML entity (&pound; or &#163;), by Alt code (alt 0163), or paste a character itself to see what it is. Clear empties the box and goes back to the set you were in. Find shows the first 1,500 it finds; type more words to narrow it down.
 
 FAVOURITES AND RECENT
-Right-click any character and pick Add to Favourites to keep it in the Favourites set, or use the star button under the big character on the right. Recent holds the last 40 characters you copied, newest first.
+Right-click any character and pick Add to Favourites to keep it in the Favourites set, or use the star button under the big character on the right. Recent holds the last 40 characters you copied, newest first. Empty the Recent list (in Settings) clears it.
 
 ALL CHARACTERS
 All characters lists every named Unicode character that the fonts on this PC can draw (more than 20,000). Pick a block, such as Arrows or Mathematical Operators, to see one group at a time. Characters the fonts can't draw are left out of every set, so you never get an empty box.
