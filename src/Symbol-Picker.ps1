@@ -37,7 +37,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Symbol Picker v<version>".
 $script:AppName     = 'Symbol Picker'
-$script:AppVersion  = '1.01'
+$script:AppVersion  = '1.02'
 $script:Description = 'PowerShell/WPF tool for finding and copying symbols and special characters'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Symbol-Picker'
@@ -158,7 +158,7 @@ function Test-DarkLook {
         'Light' { return $false }
         default {
             try { return ([int](Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' -Name AppsUseLightTheme -ErrorAction Stop).AppsUseLightTheme -eq 0) }
-            catch { return $false }
+            catch { return $false }  # no theme setting in the registry: use the light look
         }
     }
 }
