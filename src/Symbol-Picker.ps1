@@ -37,7 +37,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Symbol Picker v<version>".
 $script:AppName     = 'Symbol Picker'
-$script:AppVersion  = '1.02'
+$script:AppVersion  = '1.03'
 $script:Description = 'PowerShell/WPF tool for finding and copying symbols and special characters'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Symbol-Picker'
@@ -510,70 +510,122 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Symbol Picker finds the characters that aren't on a UK keyboard, such as the euro sign, a degree sign, a tick, an arrow, an accented letter or a fraction, and puts them on the clipboard so you can paste them anywhere with Ctrl+V. Nothing is needed from the internet.
-
-PICKING A CHARACTER
+## Picking a character
 Pick a set on the left: Popular, Favourites, Recent, then Currency, Maths, Arrows, Punctuation (dashes, quotes, bullets and marks), Legal and marks, Accented letters, Greek, Music, Shapes and ticks, Numbers (circled and Roman), Weather and more, Box drawing, Super and subscript, Emoji, and All characters.
-Click a character to copy it. The line at the bottom says what was copied, for example Copied £. Then paste it where you want it with Ctrl+V.
-Point at a character to see it large on the right, with its name, its Unicode code (such as U+00A3), its HTML entity (such as &pound; and &#163;) and its Alt code if it has one. Click a character to keep it there.
-The buttons under the big character work on that character: Copy copies it, Add to string adds it to the Build a string box, Copy code copies its Unicode code (U+00A3) and Copy HTML copies its HTML entity (&pound;).
-You can also use the keyboard: Tab to the grid, then the arrow keys move between characters and Enter copies the one you're on.
-
-BUILD A STRING
-Double-click a character to add it to the Build a string box at the bottom (a double-click copies it as well). Add as many as you like, type in the box too, then click Copy to copy the lot. Clear empties the box.
-
-RIGHT-CLICK
+- Click a character to copy it. The line at the bottom says what was copied, for example Copied £. Then paste it where you want it with Ctrl+V.
+- Point at a character to see it large on the right, with its name, its Unicode code (such as U+00A3), its HTML entity (such as &pound; and &#163;) and its Alt code if it has one. Click a character to keep it there.
+- The buttons under the big character work on that character: Copy copies it, Add to string adds it to the Build a string box, Copy code copies its Unicode code (U+00A3) and Copy HTML copies its HTML entity (&pound;).
+- You can also use the keyboard: Tab to the grid, then the arrow keys move between characters and Enter copies the one you're on.
+## Right-click
 Right-click a character for Copy, Copy the code (U+00A3), Copy the HTML entity (&pound;), Add to the string, and Add to or Remove from Favourites.
 
-FIND
-Type in Find (Ctrl+F) to look through every character: by name (pound, arrow, smiling face, e acute; everyday words such as tick, cross and umlaut work too), by code (00A3 or U+2192), by HTML entity (&pound; or &#163;), by Alt code (alt 0163), or paste a character itself to see what it is. Clear empties the box and goes back to the set you were in. Find shows the first 1,500 it finds; type more words to narrow it down.
-
-FAVOURITES AND RECENT
-Right-click any character and pick Add to Favourites to keep it in the Favourites set, or use the star button under the big character on the right. Recent holds the last 40 characters you copied, newest first. Empty the Recent list (in Settings) clears it.
-
-ALL CHARACTERS
+=== Finding and keeping
+## Find
+Type in Find (Ctrl+F) to look through every character:
+- by name (pound, arrow, smiling face, e acute; everyday words such as tick, cross and umlaut work too),
+- by code (00A3 or U+2192),
+- by HTML entity (&pound; or &#163;),
+- by Alt code (alt 0163),
+- or paste a character itself to see what it is.
+Clear empties the box and goes back to the set you were in. Find shows the first 1,500 it finds; type more words to narrow it down.
+## Build a string
+Double-click a character to add it to the Build a string box at the bottom (a double-click copies it as well). Add as many as you like, type in the box too, then click Copy to copy the lot. Clear empties the box.
+## Favourites and recent
+- Right-click any character and pick Add to Favourites to keep it in the Favourites set, or use the star button under the big character on the right.
+- Recent holds the last 40 characters you copied, newest first. Empty the Recent list (in Settings) clears it.
+## All characters
 All characters lists every named Unicode character that the fonts on this PC can draw (more than 20,000). Pick a block, such as Arrows or Mathematical Operators, to see one group at a time. Characters the fonts can't draw are left out of every set, so you never get an empty box.
 
-ALT CODES
+=== More
+## Alt codes
 An Alt code types a character in most Windows programs without this app: hold Alt, type the numbers on the number pad (not the row above the letters) with Num Lock on, then let go of Alt. Codes that start with 0 (such as Alt+0163 for £) are the Windows ones; the shorter ones (such as Alt+156) are the older DOS ones.
-
-KEEP ON TOP
+## Keep on top
 Tick Keep on top (top right) to keep Symbol Picker above other windows while you type in another program.
-
-SETTINGS
+## Settings
 Settings has the look: Light, Dark or the same as Windows (the start setting), used from the next start. Settings stays open after Save; Close shuts it.
-
-ABOUT THE CHARACTER NAMES
+## About the character names
 The names and blocks come from the Unicode Character Database (Unicode, Inc.), under the Unicode License v3, and are built into the app. Emoji are shown in plain black and white, the way Windows draws them in this kind of window; they paste in colour wherever colour emoji are shown.
-
-WHERE YOUR FAVOURITES ARE KEPT
+## Where your favourites are kept
 Your favourites, recent characters and settings are kept on this PC in %APPDATA%\Symbol Picker\settings.json. About shows the full path. Nothing is sent anywhere.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="700" Height="640" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><TextBlock x:Name="HelpText" TextWrapping="Wrap" LineHeight="21" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $tb = $w.FindName('HelpText')
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        if ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($line -cmatch '^[A-Z][A-Z ,:?'']+$') { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
